@@ -39,7 +39,7 @@ class MainActivity : Activity() {
             typeface = Typeface.DEFAULT_BOLD
         })
         root.addView(TextView(this).apply {
-            text = "Проверка соединения • МегаФон"
+            text = "Проверка соединения • МегаФон • 0.2"
             textSize = 14f
             setTextColor(Color.LTGRAY)
             setPadding(0, dp(5), 0, dp(18))
@@ -82,9 +82,10 @@ class MainActivity : Activity() {
         results.removeAllViews()
         executor.execute {
             val checks = listOf(
-                Check("YouTube", "www.youtube.com"),
-                Check("Видеосерверы", "googlevideo.com"),
-                Check("Миниатюры", "i.ytimg.com")
+                Check("Основной сайт YouTube", "www.youtube.com"),
+                Check("Домен видеосерверов", "googlevideo.com"),
+                Check("Миниатюры", "i.ytimg.com"),
+                Check("Контрольный сайт (Google)", "www.google.com")
             )
             val report = checks.map { checkHost(it) }
             runOnUiThread {
@@ -106,7 +107,9 @@ class MainActivity : Activity() {
             val endpoint = when (check.host) {
                 "www.youtube.com" -> "https://www.youtube.com/generate_204"
                 "i.ytimg.com" -> "https://i.ytimg.com/"
-                else -> "https://googlevideo.com/"
+                "www.google.com" -> "https://www.google.com/generate_204"
+                "googlevideo.com" -> "https://googlevideo.com/"
+                else -> "https://www.google.com/"
             }
             val connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
                 requestMethod = "HEAD"
